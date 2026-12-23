@@ -1,0 +1,98 @@
+﻿# Phase 00 Environment Audit
+
+ตรวจครั้งสุดท้าย **2026-12-23 02:52:53 Asia/Bangkok / 2026-12-22 19:52:53 UTC** เป็น snapshot จากเครื่องจริง ไม่ใช้ installed/downloaded status แทน functional test
+
+Canonical target คือ [Final Environment Context](../requirements/final-environment-context.md) ผลด้านล่างบอกสิ่งที่ session นี้เข้าถึงได้ ไม่เปลี่ยน target หรือสรุปว่า software ที่เข้าถึงไม่ได้ถูกถอนแล้ว
+
+[Raw final evidence](evidence/environment-20261222T195253400Z.json): **32 PASS / 1 WARN / 6 BLOCKED / 0 FAIL** รายงานก่อนหน้าเป็น intermediate observations; ใช้ไฟล์นี้สำหรับ final summary
+
+## Repository and configuration
+
+ก่อนเริ่มมีเพียง .git/, .gitignore, .node-version และ global.json ไม่มี application, package manifest/lockfile, solution/project, tests, CI หรือ README Git เป็น unborn branch master ไม่มี commits สร้าง feature branch **docs/phase-00-blueprint** แล้ว ไม่ commit/push/เปิด PR
+
+CLAUDE.local.md ไม่มีจึงสร้าง facts/authorized commands ตาม user workflow เป็น local-only ห้าม stage/commit ไม่มี application scripts ให้เรียกและไม่ติดตั้ง dependency ใหม่
+
+| Existing file | Observation / preservation | SHA-256 after audit |
+|---|---|---|
+| .node-version | 24.24.0; ไม่แก้ไฟล์ | 054BF161CCFE6D6C4029C10D28EBEEAE24CB05893BD975D4DE0DE5291092C8AD |
+| global.json | 10.0.405, rollForward=latestPatch; ไม่แก้ไฟล์ | D3130B84F868D65664B2A44CAC55E4A4009EDE8CC07DE708C106D31E06A3C5B9 |
+| .gitignore | มี literal here-string marker และท้ายคำสั่ง PowerShell Set-Content ปะปน; เก็บเดิมรออนุมัติแก้ | 10117A41FF0E27F87D87801D8B32EB3D39EA4EF787664A46C9628A9CD278F916 |
+
+Git ownership ไม่ตรง account ของ tool จึงใช้ per-command safe.directory เฉพาะ repo นี้ ไม่เพิ่ม global exception การสร้าง feature branch ใช้ tool-level escalation สำหรับ .git/ และสำเร็จโดยไม่แตะ remote
+
+## Tools and functional evidence
+
+| Check | Actual result | Limit / next gate |
+|---|---|---|
+| OS | Windows 11 Home Single Language, 64-bit | Windows x64 เป็น acceptance platform แรก; macOS ไม่ได้ตรวจ |
+| Current shell | Windows PowerShell 5.1.26100.10248 | User context ระบุ PowerShell 7 แต่ pwsh ไม่พบใน session PATH และสอง standard Program Files locations ที่ตรวจ; ไม่ค้นทั้งเครื่องหรือเปลี่ยน PATH |
+| .NET SDKs | 8.0.403 และ 10.0.405; project selects 10.0.405 | เก็บทั้งหมดตามเดิม |
+| ASP.NET runtime | Microsoft.AspNetCore.App 10.0.16 และ Microsoft.NETCore.App 10.0.16 พบจริง | Runtime เก่า 6/8/WindowsDesktop ยังอยู่; ไม่ถอนหรือ upgrade |
+| .NET compilation | Disposable Microsoft.NET.Sdk.Web / net10.0 build ผ่าน 0 warnings / 0 errors | NuGet sources clear, no added package; ไม่ใช่ EF/API application build |
+| ASP.NET smoke | DEVACADEMY_NET10_ASPNET_SMOKE_OK หลัง create/build/dispose pipeline | ไม่เปิด HTTP listener; HTTP/HTTPS interoperability ยังไม่ทดสอบ |
+| FNM | v20.12.0 default, v24.24.0 และ system | Default ยัง 20.12.0; ไม่แก้ profile/PATH |
+| Node target | v24.24.0 ผ่าน fnm exec --using 24.24.0 | Process-scoped selection เท่านั้น |
+| npm target | 11.21.3 ผ่าน target npm.cmd | ยังไม่มี Next/React dependencies จึงไม่อ้าง interoperability |
+| Node smoke | Actual runtime assertion และ array computation ผ่าน | ไม่ติดตั้งหรือดาวน์โหลด |
+| Git | 2.42.0.windows.2 | No existing commits |
+| VS Code | Command available และ extension directories ครบ 5 รายการ | Inventory ไม่ใช่ enabled/activation state; CLI wrapper อ่านรายการไม่สำเร็จจึงใช้ read-only directory inventory |
+| Docker client | 26.1.1 จาก read-only version probe | Server version ยังไม่ยืนยัน |
+| Compose | 2.27.0-desktop.2 | ไม่ upgrade |
+| Compose config smoke | Parser รับ profile/network/volume/localhost/CPU/memory/PID fixture | ไม่ใช่ runtime/resource enforcement/SQL readiness; fixture ลบแล้ว |
+| Docker daemon | default และ desktop-linux named-pipe endpoints ไม่พบ | ไม่เริ่ม daemon หรือเปลี่ยน context; อาจเป็นสถานะเวลานี้หรือ session visibility |
+| Docker allocation | BLOCKED: NCPU/MemTotal/platform/storage/image inventory อ่านไม่ได้ | ไม่แสดง zero เหมือนเป็นทรัพยากรจริง |
+| SQL image | Supplied ID 99b1966006c4/digest ตาม context; inspect BLOCKED | ไม่สรุปว่า image หายและไม่ pull |
+| SQL connectivity | Not tested โดยข้อห้าม Phase 00 | ไม่สร้าง/start container หรือ setup credentials |
+
+Extension directories ที่พบ: ms-dotnettools.csdevkit, ms-dotnettools.csharp, ms-dotnettools.vscode-dotnet-runtime, ms-mssql.mssql และ ms-mssql.sql-bindings-vscode ไม่ติดตั้งซ้ำ
+
+.NET build มี advisory เรื่อง workload verification หลัง build success แต่ compiler เป็น 0 warnings / 0 errors ไม่รัน workload update เพราะอาจเปลี่ยนเครื่องและดาวน์โหลดสิ่งที่ไม่ได้อนุมัติ Web/API/EF จริงยังต้องผ่าน Phase 01 gates
+
+## Hardware and capacity
+
+| Resource | Actual observation | Interpretation |
+|---|---|---|
+| CPU | Intel Core i9-13900HX, 24 physical cores / 32 logical processors | ตรวจ topology; ไม่วัด CPU utilization/thermal benchmark |
+| RAM | 15.73 GiB total / 0.40 GiB free ใน final run; earlier observations ประมาณ 0.44–0.71 GiB | ต่ำกว่า planned native budget 4 GiB free; ยังไม่รับรอง whole-stack/SQL/runner readiness |
+| D: workspace | 476.29 GiB total / 163.85 GiB free | ผ่าน planned native disk budget 10 GiB |
+| C: | 476.30 GiB total / ประมาณ 88.04 GiB free จาก supplemental CIM probe ก่อนหน้า | ไม่ใช่ Docker storage location ที่ยืนยันแล้ว |
+| Docker VM | Unknown | ต้อง daemon respond ก่อนอ่าน effective allocation; ไม่แก้ settings เอง |
+
+Planning budget: native 4 GiB free; SQL เพิ่ม 2–3 GiB headroom; C# runner เริ่ม 1 GiB job cap / JS 512 MiB พร้อม compile/Docker overhead และ concurrency 1 ต้องวัดจริง ไม่ใช่รับรองว่าจะรันได้ด้วยจำนวนนี้ ไม่มีการปิดโปรแกรมหรือ container อื่นแทนผู้ใช้
+
+## Ports
+
+ใช้ .NET active TCP listener inventory ไม่ bind socket, เปิด service หรือหยุดเจ้าของพอร์ต Final snapshot ไม่พบ listener บน:
+
+| Port | Proposed purpose |
+|---|---|
+| 3000 | Next.js web, 127.0.0.1 |
+| 5100 | Learning API, 127.0.0.1 |
+| 5101 | Authenticated private broker, 127.0.0.1; browser ไม่เรียกโดยตรง |
+| 14333 | SQL lab host port → 1433 |
+| 18883 | Optional MQTT host port → 1883 |
+| 1883, 9001 | Collision observations เท่านั้น ไม่ใช่ default services ที่จะเปิด |
+
+พอร์ตว่างเป็น snapshot ไม่ใช่ reservation Startup ต้องตรวจ bind failure ใหม่และไม่ fallback เป็น wildcard address
+
+## Script safety and execution
+
+[validate-environment.ps1](../../scripts/validate-environment.ps1) อ่าน tools/hardware/ports และเก็บ JSON ชื่อไม่ซ้ำ สร้าง GUID temp ใต้ data/environment-validation/ สำหรับ smoke/Compose fixture เท่านั้น ปิด NuGet sources และ telemetry ของ process, restore process environment ใน finally และตรวจ absolute path prefix ก่อนลบเฉพาะ temp ของตัวเอง ไม่ใช้ Docker prune, global config หรือ PowerShell profile changes
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-environment.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/phase00/validate-environment.tests.ps1
+```
+
+Bypass มีผลกับ child process เท่านั้น ไม่เปลี่ยน policy ถาวร Audit ใช้ tool-level escalation สำหรับ CIM/FNM/Docker access ไม่มีการอ่านหรือพิมพ์ Docker config contents หรือ .env contents
+
+Audit logical exit code 2 เพราะมี 6 blocked checks; parent tool แสดง nonzero เป็น 1 ให้ใช้ JSON outcomes เป็นหลัก Helper tests 18 passed มี regression สำหรับ PowerShell 5.1 -File และ Docker info ที่คืน exit zero แม้มี ServerErrors
+
+## Pending environment gates
+
+1. ยืนยัน PowerShell 7 executable/session ที่ตั้งใจใช้ โดยไม่ติดตั้งหรือแก้ global settings
+2. ตรวจ RAM headroom ใหม่ก่อน approved setup; ผู้ใช้จัดการ resource pressure เอง
+3. เมื่อพร้อม ตรวจ Docker daemon allocation/platform/local SQL digest ใหม่; Phase 00 ไม่ start daemon/container
+4. Phase 01 เลือก exact dependency pins และพิสูจน์ Next/React/TS/EF/SQLite interoperability, local HTTP, migrations และ offline bootstrap
+5. Phase 03 runner / Phase 04 SQL ต้องมี approval และ actual security/permission/cleanup/resource tests; ไม่ download image เพิ่มอัตโนมัติ
+6. macOS/Apple Silicon ยัง untested; SQL Linux x86-64 ไม่รับรอง emulation ดู [compatibility](../architecture/compatibility.md)

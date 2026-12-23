@@ -1,0 +1,33 @@
+flowchart TB
+    Browser["Browser<br/>Single learner"]
+    subgraph TrustedHost["Trusted local host - proposed logical containers"]
+        Web["Learning Web<br/>Next.js 16 / Node 24.24.0<br/>127.0.0.1:3000"]
+        API["Learning API<br/>ASP.NET Core 10 / EF Core 10<br/>127.0.0.1:5100"]
+        SQLite[("SQLite application DB<br/>Progress / notes / history")]
+        Content["Curriculum source<br/>Markdown / JSON / reviewed revisions"]
+        Objects["Local object store<br/>Immutable submissions and artifacts"]
+        Backup["Backup / restore service<br/>Consistent snapshot and staged recovery"]
+        Workspace["Workshop workspace<br/>VS Code export, explicit user action"]
+        Broker["Runner broker - separate process<br/>Authenticated 127.0.0.1:5101<br/>Fixed policy catalogue"]
+        Daemon["Local Docker daemon<br/>Broker access only"]
+    end
+    subgraph OptionalLabs["Optional Docker profiles - not started in Phase 00"]
+        Job["Disposable C# / JS / TS jobs<br/>Network none, no host mounts"]
+        SQL[("SQL Server 2022 Developer<br/>Dedicated practice databases<br/>127.0.0.1:14333")]
+        MQTT["Synthetic MQTT lab<br/>No real industrial equipment"]
+    end
+    Browser -->|Same-origin HTTP, session and CSRF| Web
+    Web -->|Fixed API proxy| API
+    API --> SQLite
+    API --> Content
+    API --> Objects
+    API --> Backup
+    Backup --> SQLite
+    Backup --> Objects
+    Backup --> Content
+    API -->|Export only| Workspace
+    API -->|Fixed execution contract| Broker
+    Broker --> Daemon
+    Daemon -->|Create, bound, inspect, clean app-owned jobs| Job
+    API -->|Restricted SQL connector, no app data| SQL
+    MQTT -.->|Synthetic event workshops only| API

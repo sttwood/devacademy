@@ -1,0 +1,274 @@
+﻿{
+    "schemaVersion":  1,
+    "auditedAtUtc":  "2026-12-22T20:07:25.7099588Z",
+    "scope":  "Phase 00 only",
+    "summary":  {
+                    "PASS":  35,
+                    "WARN":  1,
+                    "BLOCKED":  1,
+                    "FAIL":  0
+                },
+    "checks":  [
+                   {
+                       "id":  "shell.current",
+                       "status":  "PASS",
+                       "observed":  "5.1.26100.10248",
+                       "note":  "Audit supports Windows PowerShell 5.1 and PowerShell 7; it does not edit profiles."
+                   },
+                   {
+                       "id":  "shell.pwsh7",
+                       "status":  "PASS",
+                       "observed":  "7.7.1",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "hardware.cpu",
+                       "status":  "PASS",
+                       "observed":  {
+                                        "Name":  "13th Gen Intel(R) Core(TM) i9-13900HX",
+                                        "NumberOfCores":  24,
+                                        "NumberOfLogicalProcessors":  32
+                                    },
+                       "note":  ""
+                   },
+                   {
+                       "id":  "hardware.memory",
+                       "status":  "WARN",
+                       "observed":  {
+                                        "totalGiB":  15.73,
+                                        "freeGiB":  0.78,
+                                        "os":  "Microsoft Windows 11 Home Single Language",
+                                        "architecture":  "64-bit"
+                                    },
+                       "note":  "Planning budget: 4 GiB free for native learning; optional SQL/runner need additional headroom. This is a planning threshold, not a vendor minimum."
+                   },
+                   {
+                       "id":  "hardware.workspaceDisk",
+                       "status":  "PASS",
+                       "observed":  {
+                                        "drive":  "D:\\",
+                                        "freeGiB":  163.85,
+                                        "totalGiB":  476.29
+                                    },
+                       "note":  "10 GiB free is a preliminary native-development budget; Docker storage location is checked only when daemon access is available."
+                   },
+                   {
+                       "id":  "port.3000",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.5100",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.5101",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.14333",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.18883",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.1883",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.9001",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "tool.git",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.dotnet",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.fnm",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.docker",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.code",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.sdk",
+                       "status":  "PASS",
+                       "observed":  "10.0.405",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.installedSdks",
+                       "status":  "PASS",
+                       "observed":  "8.0.403 [C:\\Program Files\\dotnet\\sdk]\r\n10.0.405 [C:\\Program Files\\dotnet\\sdk]",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.aspnetRuntime",
+                       "status":  "PASS",
+                       "observed":  "Microsoft.AspNetCore.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.AspNetCore.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.NETCore.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.WindowsDesktop.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "node.fnmInstalled",
+                       "status":  "PASS",
+                       "observed":  "* v20.12.0 default\n* v24.24.0\n* system",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "node.target",
+                       "status":  "PASS",
+                       "observed":  "v24.24.0",
+                       "note":  "fnm exec is process-scoped; default version and global PATH are unchanged."
+                   },
+                   {
+                       "id":  "node.npm",
+                       "status":  "PASS",
+                       "observed":  "11.21.3",
+                       "note":  "Windows npm.cmd is used explicitly. Framework dependencies are not installed or tested."
+                   },
+                   {
+                       "id":  "node.smoke",
+                       "status":  "PASS",
+                       "observed":  "DEVACADEMY_NODE24_SMOKE_OK",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "git.version",
+                       "status":  "PASS",
+                       "observed":  "git version 2.42.0.windows.2",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.csdevkit",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.csharp",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.vscode-dotnet-runtime",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-mssql.mssql",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-mssql.sql-bindings-vscode",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "docker.composeVersion",
+                       "status":  "PASS",
+                       "observed":  "2.27.0-desktop.2",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.default",
+                       "status":  "PASS",
+                       "observed":  {
+                                        "ServerVersion":  "26.1.1",
+                                        "OSType":  "linux",
+                                        "Architecture":  "x86_64",
+                                        "NCPU":  32,
+                                        "MemTotal":  8178855936,
+                                        "Containers":  4,
+                                        "Images":  26,
+                                        "Driver":  "overlay2"
+                                    },
+                       "note":  "Read-only daemon inspection; no context switch or resource mutation."
+                   },
+                   {
+                       "id":  "docker.sqlImage",
+                       "status":  "PASS",
+                       "observed":  {
+                                        "value":  [
+                                                      "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff"
+                                                  ],
+                                        "Count":  1
+                                    },
+                       "note":  "Only inspect the locally cached image; never pull."
+                   },
+                   {
+                       "id":  "sql.connectivity",
+                       "status":  "BLOCKED",
+                       "observed":  "Deferred by Phase 00 boundary: no SQL container creation or startup.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.composeSyntax",
+                       "status":  "PASS",
+                       "observed":  "Profile/network/volume/localhost/resource syntax accepted.",
+                       "note":  "Configuration parsing does not verify runtime limits or SQL readiness; this fixture is not production infrastructure config."
+                   },
+                   {
+                       "id":  "dotnet.compilation",
+                       "status":  "PASS",
+                       "observed":  "Determining projects to restore...\r\n  Restored D:\\Promgramming\\Mine\\devacademy\\data\\environment-validation\\4993ccddb3c3407a80089a2c99f0de19\\EnvironmentSmoke.csproj (in 76 ms).\r\n  EnvironmentSmoke -\u003e D:\\Promgramming\\Mine\\devacademy\\data\\environment-validation\\4993ccddb3c3407a80089a2c99f0de19\\out\\EnvironmentSmoke.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:04.06\r\nAn issue was encountered verifying workloads. For more information, run \"dotnet workload update\".",
+                       "note":  "Disposable Web SDK project; package sources cleared, no added packages, warnings treated as errors."
+                   },
+                   {
+                       "id":  "dotnet.smoke",
+                       "status":  "PASS",
+                       "observed":  "DEVACADEMY_NET10_ASPNET_SMOKE_OK",
+                       "note":  "Builds the ASP.NET pipeline and disposes it without listening on any port. HTTP interoperability remains untested."
+                   }
+               ],
+    "mutations":  [
+                      "Unique temporary audit files created and removed",
+                      "Optional uniquely named JSON report only"
+                  ],
+    "notPerformed":  [
+                         "Software installation",
+                         "Image pull",
+                         "Container startup",
+                         "Global settings change",
+                         "SQL connectivity test",
+                         "Application scaffold"
+                     ]
+}

@@ -1,0 +1,18 @@
+﻿flowchart TD
+    Start[Open SQL lab] --> Mode{Execution available?}
+    Mode -->|No| Paper[Labeled simulation or reasoning no actual SQL result]
+    Mode -->|Yes| Purpose{Explore Practice or Grade}
+    Purpose -->|Explore| Explore[Persist query snapshot before execution no mastery credit]
+    Purpose -->|Practice| Parent[Persist parent attempt and query version hash]
+    Purpose -->|Grade| Fresh[Persist submission snapshot and create owned fresh seeded Grade session]
+    Parent --> Execute[Restricted principal bounded query]
+    Fresh --> Execute
+    Explore --> Execute
+    Execute --> Results[Actual SQL results or honest error timeout unknown completion]
+    Results --> Match{Grade source seed and test revision all match?}
+    Match -->|Yes| Save[Persist SqlTestResults and derive parent attempt evidence]
+    Match -->|No| Pending[Practice only or pending no fake pass no unknown mutation replay]
+    Save --> Reset{Explicit reset requested?}
+    Reset -->|Yes| Confirm[Confirm registered disposable DB then privileged reset and verify seed]
+    Reset -->|No| Start
+    Confirm --> Start

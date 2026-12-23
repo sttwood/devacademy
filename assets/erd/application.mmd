@@ -1,0 +1,405 @@
+erDiagram
+    CurriculumVersion {
+        string Id PK
+        string Version UK
+        int SchemaVersion
+    }
+    ContentRevision {
+        string Id PK
+        string StableCode
+        int RevisionNumber
+        string Kind
+        string SourceObjectId FK
+        string Digest
+    }
+    CurriculumItem {
+        string CurriculumVersionId PK, FK
+        string ContentRevisionId PK, FK
+    }
+    Publication {
+        string ContentRevisionId PK, FK
+        string State
+        string PublishedAtUtc
+    }
+    PublicationEvent {
+        string Id PK
+        string ContentRevisionId FK
+        string EvidenceObjectId FK
+        string ToState
+    }
+    Module {
+        string Id PK
+        string Code UK
+    }
+    ModuleRevision {
+        string ContentRevisionId PK, FK
+        string ModuleId FK
+        int Position
+    }
+    Lesson {
+        string Id PK
+        string Code UK
+    }
+    LessonRevision {
+        string ContentRevisionId PK, FK
+        string LessonId FK
+        string ModuleRevisionId FK
+        int Minutes
+    }
+    Exercise {
+        string Id PK
+        string Code UK
+    }
+    ExerciseRevision {
+        string ContentRevisionId PK, FK
+        string ExerciseId FK
+        string LessonRevisionId FK
+        string ExerciseType
+        string RubricObjectId FK
+    }
+    ContentPrerequisite {
+        string ContentRevisionId PK, FK
+        string RequiredRevisionId PK, FK
+        string MinimumMastery
+    }
+    Skill {
+        string Id PK
+        string Code UK
+    }
+    ContentSkill {
+        string ContentRevisionId PK, FK
+        string SkillId PK, FK
+        int Weight
+    }
+    SkillPrerequisite {
+        string SkillId PK, FK
+        string RequiredSkillId PK, FK
+    }
+    ContentEquivalence {
+        string Id PK
+        string FromRevisionId FK
+        string ToRevisionId FK
+        string ReviewObjectId FK
+    }
+    TestDefinition {
+        string Id PK
+        string ExerciseRevisionId FK
+        string TestKey
+        string ExecutorKind
+        string ComparatorVersion
+        string Visibility
+        string HarnessObjectId FK
+        string ExpectedObjectId FK
+    }
+    LearnerProfile {
+        string Id PK
+        string ActiveCurriculumVersionId FK
+        string TimeZone
+    }
+    StoredObject {
+        string Id PK
+        string RelativeKey UK
+        int Bytes
+        string Digest
+    }
+    ExerciseAttempt {
+        string Id PK
+        string LearnerProfileId FK
+        string ExerciseRevisionId FK
+        string SourceObjectId FK
+        int DraftVersion
+        string SubmittedSourceObjectId FK
+        int SubmittedSourceVersion
+        string SubmittedSourceDigest
+        string ExecutionProvenance
+        string Mode
+        string Status
+        string ClientRequestId
+    }
+    AttemptEvent {
+        string Id PK
+        string ExerciseAttemptId FK
+        string EventType
+        int HintLevel
+    }
+    ExecutionJob {
+        string Id PK
+        string ExerciseAttemptId FK
+        string BrokerJobId UK
+        string SourceObjectId FK
+        int SourceVersion
+        string SourceDigest
+        string ExecutionProvenance
+        string ImageDigest
+        string State
+        string OutputObjectId FK
+    }
+    TestResult {
+        string Id PK
+        string ExecutionJobId FK
+        string TestDefinitionId FK
+        string Outcome
+        int DurationMs
+    }
+    SqlTestResult {
+        string Id PK
+        string SqlAttemptId FK
+        string TestDefinitionId FK
+        string Outcome
+        int DurationMs
+        string ObservedObjectId FK
+        string FeedbackObjectId FK
+    }
+    AssessmentDefinition {
+        string ContentRevisionId PK, FK
+        string Mode
+        string RubricObjectId FK
+    }
+    AssessmentItem {
+        string Id PK
+        string AssessmentDefinitionId FK
+        string ExerciseRevisionId FK
+        int Position
+    }
+    AssessmentSession {
+        string Id PK
+        string LearnerProfileId FK
+        string AssessmentDefinitionId FK
+        string DeadlineUtc
+        string State
+    }
+    AssessmentAnswer {
+        string Id PK
+        string AssessmentSessionId FK
+        string AssessmentItemId FK
+        string ExerciseAttemptId FK
+        string AnswerObjectId FK
+    }
+    ManualReview {
+        string Id PK
+        string ExerciseAttemptId FK
+        string AssessmentAnswerId FK
+        string RubricObjectId FK
+        int Score
+    }
+    MasteryEvidence {
+        string Id PK
+        string LearnerProfileId FK
+        string SkillId FK
+        string ExerciseAttemptId FK
+        string AssessmentAnswerId FK
+        string ManualReviewId FK
+    }
+    SkillMastery {
+        string LearnerProfileId PK, FK
+        string SkillId PK, FK
+        string Level
+        int RowVersion
+    }
+    LearningProgress {
+        string Id PK
+        string LearnerProfileId FK
+        string LessonRevisionId FK
+        string State
+        int RowVersion
+    }
+    StudySession {
+        string Id PK
+        string LearnerProfileId FK
+        string LessonRevisionId FK
+        int ActiveMinutes
+        string ActivityType
+    }
+    LearningSchedule {
+        string Id PK
+        string LearnerProfileId FK
+        int DayOfWeek
+        int Minutes
+        string LocalStartTime
+    }
+    Note {
+        string Id PK
+        string LearnerProfileId FK
+        string ContentRevisionId FK
+        string BodyObjectId FK
+    }
+    Bookmark {
+        string Id PK
+        string LearnerProfileId FK
+        string ContentRevisionId FK
+    }
+    Flashcard {
+        string Id PK
+        string LearnerProfileId FK
+        string SkillId FK
+        string FrontObjectId FK
+        string BackObjectId FK
+    }
+    ReviewSchedule {
+        string Id PK
+        string FlashcardId FK
+        string DueAtUtc
+        int IntervalDays
+    }
+    KnowledgeGap {
+        string Id PK
+        string LearnerProfileId FK
+        string SkillId FK
+        string SourceEvidenceId FK
+        string State
+    }
+    MistakeJournal {
+        string Id PK
+        string LearnerProfileId FK
+        string ExerciseAttemptId FK
+        string SkillId FK
+        string RootCauseObjectId FK
+    }
+    InterviewSession {
+        string Id PK
+        string LearnerProfileId FK
+        string RubricRevisionId FK
+        string Mode
+    }
+    InterviewAnswer {
+        string Id PK
+        string InterviewSessionId FK
+        string QuestionRevisionId FK
+        string AnswerObjectId FK
+        int SelfScore
+    }
+    PortfolioMilestone {
+        string ContentRevisionId PK, FK
+        int MilestoneNumber
+        string RequirementObjectId FK
+    }
+    PortfolioProgress {
+        string Id PK
+        string LearnerProfileId FK
+        string PortfolioMilestoneId FK
+        string EvidenceObjectId FK
+        string State
+    }
+    UserSetting {
+        string LearnerProfileId PK, FK
+        string Key PK
+        string ValueJson
+        int SchemaVersion
+    }
+    OperationJournal {
+        string Id PK
+        string OperationType
+        string Stage
+        string PreviousGeneration
+        string TargetGeneration
+    }
+    LabSession {
+        string Id PK
+        string LearnerProfileId FK
+        string DatasetVersion
+        string DisposableDatabaseKey
+        string Mode
+        string State
+    }
+    SqlAttempt {
+        string Id PK
+        string LearnerProfileId FK
+        string LabSessionId FK
+        string ExerciseAttemptId FK
+        string ExerciseRevisionId FK
+        string QueryObjectId FK
+        int SourceVersion
+        string SourceDigest
+        string ExecutionMode
+        string Purpose
+        string DatasetVersion
+        string SeedDigest
+        string SqlServerVersion
+        string ClientRequestId
+        string Outcome
+    }
+    CurriculumVersion ||--o{ CurriculumItem : includes
+    ContentRevision ||--o{ CurriculumItem : versioned_in
+    ContentRevision ||--|| Publication : has_state
+    ContentRevision ||--o{ PublicationEvent : records
+    StoredObject ||--o{ ContentRevision : stores_body
+    ContentRevision ||--o| ModuleRevision : module_subtype
+    ContentRevision ||--o| LessonRevision : lesson_subtype
+    ContentRevision ||--o| ExerciseRevision : exercise_subtype
+    ContentRevision ||--o| AssessmentDefinition : assessment_subtype
+    ContentRevision ||--o| PortfolioMilestone : milestone_subtype
+    Module ||--o{ ModuleRevision : revisions
+    Lesson ||--o{ LessonRevision : revisions
+    Exercise ||--o{ ExerciseRevision : revisions
+    ModuleRevision ||--o{ LessonRevision : contains
+    LessonRevision ||--o{ ExerciseRevision : practices
+    ContentRevision ||--o{ ContentPrerequisite : depends
+    ContentRevision ||--o{ ContentPrerequisite : required_by
+    ContentRevision ||--o{ ContentEquivalence : mapped_from
+    ContentRevision ||--o{ ContentEquivalence : mapped_to
+    ContentRevision ||--o{ ContentSkill : teaches
+    Skill ||--o{ ContentSkill : mapped
+    Skill ||--o{ SkillPrerequisite : depends
+    Skill ||--o{ SkillPrerequisite : required_by
+    ExerciseRevision ||--o{ TestDefinition : verified_by
+    CurriculumVersion ||--o{ LearnerProfile : active_for
+    LearnerProfile ||--o{ ExerciseAttempt : owns
+    ExerciseRevision ||--o{ ExerciseAttempt : pinned_to
+    StoredObject ||--o{ ExerciseAttempt : stores_source
+    StoredObject o|--o{ ExerciseAttempt : submitted_snapshot
+    ExerciseAttempt ||--o{ AttemptEvent : records
+    ExerciseAttempt ||--o{ ExecutionJob : requests
+    StoredObject ||--o{ ExecutionJob : pinned_run_source
+    ExecutionJob ||--o{ TestResult : observes
+    TestDefinition ||--o{ TestResult : grades
+    SqlAttempt ||--o{ SqlTestResult : actual_sql_observation
+    TestDefinition ||--o{ SqlTestResult : sql_grading_definition
+    StoredObject o|--o{ SqlTestResult : observed_artifact
+    AssessmentDefinition ||--o{ AssessmentItem : contains
+    ExerciseRevision ||--o{ AssessmentItem : asks
+    LearnerProfile ||--o{ AssessmentSession : takes
+    AssessmentDefinition ||--o{ AssessmentSession : versioned_by
+    AssessmentSession ||--o{ AssessmentAnswer : answers
+    AssessmentItem ||--o{ AssessmentAnswer : receives
+    ExerciseAttempt o|--o{ AssessmentAnswer : practical_evidence
+    ExerciseAttempt o|--o{ ManualReview : reviewed
+    AssessmentAnswer o|--o{ ManualReview : reviewed
+    LearnerProfile ||--o{ MasteryEvidence : owns
+    Skill ||--o{ MasteryEvidence : demonstrates
+    ExerciseAttempt o|--o{ MasteryEvidence : source_attempt
+    AssessmentAnswer o|--o{ MasteryEvidence : source_answer
+    ManualReview o|--o{ MasteryEvidence : source_review
+    LearnerProfile ||--o{ SkillMastery : projects
+    Skill ||--o{ SkillMastery : measured
+    LearnerProfile ||--o{ LearningProgress : completes
+    LessonRevision ||--o{ LearningProgress : pinned_to
+    LearnerProfile ||--o{ StudySession : studies
+    LessonRevision o|--o{ StudySession : studied
+    LearnerProfile ||--o{ LearningSchedule : schedules
+    LearnerProfile ||--o{ Note : writes
+    ContentRevision o|--o{ Note : annotates
+    StoredObject ||--o{ Note : stores_text
+    LearnerProfile ||--o{ Bookmark : saves
+    ContentRevision ||--o{ Bookmark : bookmarked
+    LearnerProfile ||--o{ Flashcard : owns
+    Skill o|--o{ Flashcard : reviews
+    Flashcard ||--o| ReviewSchedule : due
+    LearnerProfile ||--o{ KnowledgeGap : identifies
+    Skill ||--o{ KnowledgeGap : weak_skill
+    MasteryEvidence o|--o{ KnowledgeGap : originates
+    LearnerProfile ||--o{ MistakeJournal : reflects
+    ExerciseAttempt o|--o{ MistakeJournal : investigates
+    Skill o|--o{ MistakeJournal : classifies
+    LearnerProfile ||--o{ InterviewSession : rehearses
+    InterviewSession ||--o{ InterviewAnswer : records
+    ContentRevision ||--o{ InterviewAnswer : question_revision
+    ContentRevision ||--o{ InterviewSession : rubric_revision
+    LearnerProfile ||--o{ PortfolioProgress : tracks
+    PortfolioMilestone ||--o{ PortfolioProgress : evidenced
+    LearnerProfile ||--o{ UserSetting : configures
+    LearnerProfile ||--o{ LabSession : practices_sql
+    LearnerProfile ||--o{ SqlAttempt : writes_sql
+    LabSession ||--o{ SqlAttempt : contains
+    ExerciseAttempt o|--o{ SqlAttempt : parent_challenge_attempt
+    ExerciseRevision o|--o{ SqlAttempt : sql_challenge
+    StoredObject ||--o{ SqlAttempt : stores_query

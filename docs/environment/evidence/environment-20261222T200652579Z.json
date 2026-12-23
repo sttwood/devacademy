@@ -1,0 +1,263 @@
+﻿{
+    "schemaVersion":  1,
+    "auditedAtUtc":  "2026-12-22T20:06:52.5732334Z",
+    "scope":  "Phase 00 only",
+    "summary":  {
+                    "PASS":  25,
+                    "WARN":  0,
+                    "BLOCKED":  13,
+                    "FAIL":  1
+                },
+    "checks":  [
+                   {
+                       "id":  "shell.current",
+                       "status":  "PASS",
+                       "observed":  "5.1.26100.10248",
+                       "note":  "Audit supports Windows PowerShell 5.1 and PowerShell 7; it does not edit profiles."
+                   },
+                   {
+                       "id":  "shell.pwsh7",
+                       "status":  "BLOCKED",
+                       "observed":  "Not found in this session PATH.",
+                       "note":  "Installation in a different location is not ruled out."
+                   },
+                   {
+                       "id":  "hardware.cpu",
+                       "status":  "BLOCKED",
+                       "observed":  "Access to a CIM resource was not available to the client.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "hardware.memory",
+                       "status":  "BLOCKED",
+                       "observed":  "Access to a CIM resource was not available to the client.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "hardware.workspaceDisk",
+                       "status":  "PASS",
+                       "observed":  {
+                                        "drive":  "D:\\",
+                                        "freeGiB":  163.85,
+                                        "totalGiB":  476.29
+                                    },
+                       "note":  "10 GiB free is a preliminary native-development budget; Docker storage location is checked only when daemon access is available."
+                   },
+                   {
+                       "id":  "port.3000",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.5100",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.5101",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.14333",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.18883",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.1883",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "port.9001",
+                       "status":  "PASS",
+                       "observed":  "No listener observed",
+                       "note":  "Snapshot only; no port is reserved, opened, or stopped. Proposed: web3000/API5100/private broker5101/SQL14333/MQTT18883. Ports1883/9001 are collision observations only."
+                   },
+                   {
+                       "id":  "tool.git",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.dotnet",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.fnm",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.docker",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "tool.code",
+                       "status":  "PASS",
+                       "observed":  "Available",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.sdk",
+                       "status":  "PASS",
+                       "observed":  "10.0.405",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.installedSdks",
+                       "status":  "PASS",
+                       "observed":  "8.0.403 [C:\\Program Files\\dotnet\\sdk]\r\n10.0.405 [C:\\Program Files\\dotnet\\sdk]",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "dotnet.aspnetRuntime",
+                       "status":  "PASS",
+                       "observed":  "Microsoft.AspNetCore.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.AspNetCore.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.NETCore.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.WindowsDesktop.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 8.0.10 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 10.0.16 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "node.fnmInstalled",
+                       "status":  "BLOCKED",
+                       "observed":  "Exception calling \"Start\" with \"0\" argument(s): \"Access is denied\"",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "node.target",
+                       "status":  "BLOCKED",
+                       "observed":  "Exception calling \"Start\" with \"0\" argument(s): \"Access is denied\"",
+                       "note":  "fnm exec is process-scoped; default version and global PATH are unchanged."
+                   },
+                   {
+                       "id":  "node.npm",
+                       "status":  "BLOCKED",
+                       "observed":  "Exception calling \"Start\" with \"0\" argument(s): \"Access is denied\"",
+                       "note":  "Windows npm.cmd is used explicitly. Framework dependencies are not installed or tested."
+                   },
+                   {
+                       "id":  "node.smoke",
+                       "status":  "FAIL",
+                       "observed":  "Exception calling \"Start\" with \"0\" argument(s): \"Access is denied\"",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "git.version",
+                       "status":  "PASS",
+                       "observed":  "git version 2.42.0.windows.2",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.csdevkit",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.csharp",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-dotnettools.vscode-dotnet-runtime",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-mssql.mssql",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "extension.ms-mssql.sql-bindings-vscode",
+                       "status":  "PASS",
+                       "observed":  "Installed version directory present",
+                       "note":  "Read-only VS Code extension directory inventory; activation and enabled state are not verified. No reinstall."
+                   },
+                   {
+                       "id":  "docker.composeVersion",
+                       "status":  "BLOCKED",
+                       "observed":  "WARNING: unable to read config file: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.\nC:\\Users\\sttwood\\.docker\\config.json: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.default",
+                       "status":  "BLOCKED",
+                       "observed":  "C:\\Users\\sttwood\\.docker\\config.json: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.desktop-linux",
+                       "status":  "BLOCKED",
+                       "observed":  "C:\\Users\\sttwood\\.docker\\config.json: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.resources",
+                       "status":  "BLOCKED",
+                       "observed":  "Neither default nor desktop-linux daemon endpoint responded.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.sqlImage",
+                       "status":  "BLOCKED",
+                       "observed":  "Image metadata cannot be inspected without the daemon.",
+                       "note":  "The user-supplied digest is recorded as supplied, not independently verified."
+                   },
+                   {
+                       "id":  "sql.connectivity",
+                       "status":  "BLOCKED",
+                       "observed":  "Deferred by Phase 00 boundary: no SQL container creation or startup.",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "docker.composeSyntax",
+                       "status":  "BLOCKED",
+                       "observed":  "WARNING: unable to read config file: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.\nC:\\Users\\sttwood\\.docker\\config.json: open C:\\Users\\sttwood\\.docker\\config.json: Access is denied.",
+                       "note":  "Configuration parsing does not verify runtime limits or SQL readiness; this fixture is not production infrastructure config."
+                   },
+                   {
+                       "id":  "dotnet.compilation",
+                       "status":  "PASS",
+                       "observed":  "Failed to add \u0027D:\\Promgramming\\Mine\\devacademy\\data\\environment-validation\\2013b79721a54aa09d17d3efdd4110f1\\.dotnet\\tools\u0027 to the PATH environment variable. Add this directory to your PATH to use tools installed with \u0027dotnet tool install\u0027.\r\n  Determining projects to restore...\r\n  Restored D:\\Promgramming\\Mine\\devacademy\\data\\environment-validation\\2013b79721a54aa09d17d3efdd4110f1\\EnvironmentSmoke.csproj (in 81 ms).\r\n  EnvironmentSmoke -\u003e D:\\Promgramming\\Mine\\devacademy\\data\\environment-validation\\2013b79721a54aa09d17d3efdd4110f1\\out\\EnvironmentSmoke.dll\r\n\r\nBuild succeeded.\r\n    0 Warning(s)\r\n    0 Error(s)\r\n\r\nTime Elapsed 00:00:04.95\r\nAn issue was encountered verifying workloads. For more information, run \"dotnet workload update\".",
+                       "note":  "Disposable Web SDK project; package sources cleared, no added packages, warnings treated as errors."
+                   },
+                   {
+                       "id":  "dotnet.smoke",
+                       "status":  "PASS",
+                       "observed":  "DEVACADEMY_NET10_ASPNET_SMOKE_OK",
+                       "note":  "Builds the ASP.NET pipeline and disposes it without listening on any port. HTTP interoperability remains untested."
+                   }
+               ],
+    "mutations":  [
+                      "Unique temporary audit files created and removed",
+                      "Optional uniquely named JSON report only"
+                  ],
+    "notPerformed":  [
+                         "Software installation",
+                         "Image pull",
+                         "Container startup",
+                         "Global settings change",
+                         "SQL connectivity test",
+                         "Application scaffold"
+                     ]
+}

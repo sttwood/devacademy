@@ -1,0 +1,19 @@
+﻿flowchart TD
+    Start[Resume persisted learning state] --> Draft[Understand task and save versioned attempt]
+    Draft --> Kind{Verification kind}
+    Kind -->|Objective| Native[Native deterministic grader with fixed answer contract]
+    Kind -->|Subjective| Rubric[Manual rubric review pending]
+    Kind -->|SQL| SQL[SQL flow real or labeled simulation]
+    Kind -->|Code| Capability{Validated isolated runner ready?}
+    Capability -->|Yes| Run[Run pinned source snapshot]
+    Capability -->|No| Export[Explicit VS Code export self-reported evidence]
+    Run --> Result{Observed feedback}
+    Result -->|Failure| Debug[Reproduce fix regression explain]
+    Debug --> Draft
+    Result -->|Valid results| Submit[Freeze matching source and submit]
+    Export --> Submit
+    Native --> Submit
+    Rubric --> Submit
+    SQL --> Submit
+    Submit --> Evidence[Persist provenance and separate mastery dimensions]
+    Evidence --> Retake[Schedule equivalent independent retake]

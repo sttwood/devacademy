@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.next/
+bin/
+obj/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Personal learning data
+/data/
+/backups/
+/workspace/learner-submissions/
+
+# Test outputs
+coverage/
+playwright-report/
+test-results/
+
+# IDE and OS
+.vs/
+.DS_Store
+Thumbs.db
+
+# Project-local tooling and agent facts
+CLAUDE.local.md
+.Codex/
+.codex/
+.agents/
+*.tsbuildinfo
+/artifacts/

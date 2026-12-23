@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph BrowserBoundary["TB1 - untrusted browser inputs and imported content"]
+        Browser["Learner browser"]
+        Hostile["Other website / crafted file"]
+    end
+    subgraph AppBoundary["TB2 - trusted local application, no Docker privilege"]
+        Web["Same-origin Web proxy<br/>Exact Host and Origin"]
+        API["API<br/>Session, CSRF, schemas, ownership"]
+        Data[("SQLite + local objects + secrets<br/>Never mounted into jobs")]
+    end
+    subgraph BrokerBoundary["TB3 - high-trust runner process"]
+        Broker["Fixed contract broker<br/>Local service credential"]
+        Docker["Local Docker daemon<br/>Host-impact privilege"]
+    end
+    subgraph ExecutionBoundary["TB4 - untrusted disposable code"]
+        Job["No network / host binds / secrets<br/>Non-root, resource caps"]
+    end
+    subgraph SQLBoundary["TB5 - isolated synthetic SQL data"]
+        SqlUser["Restricted read / mutation / DDL principal"]
+        SQL[("Disposable practice DB")]
+        Reset["Separate reset admin capability"]
+    end
+    Browser -->|Validated request| Web
+    Hostile -.->|Reject origin / sanitize content| Web
+    Web --> API
+    API --> Data
+    API -->|No arbitrary commands or paths| Broker
+    Broker --> Docker
+    Docker --> Job
+    Job -->|Bounded observed output| Broker
+    API -->|Known lab session only| SqlUser
+    SqlUser --> SQL
+    Reset -->|Confirmed fixed seed/reset| SQL

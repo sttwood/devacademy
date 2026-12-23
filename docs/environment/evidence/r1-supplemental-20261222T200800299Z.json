@@ -1,0 +1,61 @@
+﻿{
+    "schemaVersion":  1,
+    "scope":  "Phase 00-R1 read-only supplemental evidence",
+    "observedAtUtc":  "2026-12-22T20:08:00.2854013Z",
+    "provenance":  "Independent Codex tool-session observation with per-call sandbox escalation; no OS permission/config change",
+    "docker":  {
+                   "desktopProductVersion":  "4.30.0.149282",
+                   "client":  {
+                                  "Version":  "26.1.1",
+                                  "ApiVersion":  "1.45",
+                                  "Os":  "windows",
+                                  "Arch":  "amd64"
+                              },
+                   "server":  {
+                                  "Version":  "26.1.1",
+                                  "ApiVersion":  "1.45",
+                                  "Os":  "linux",
+                                  "Arch":  "amd64"
+                              },
+                   "activeContext":  "default",
+                   "contexts":  [
+                                    "default",
+                                    "desktop-linux"
+                                ],
+                   "resources":  {
+                                     "ServerVersion":  "26.1.1",
+                                     "OSType":  "linux",
+                                     "Architecture":  "x86_64",
+                                     "NCPU":  32,
+                                     "MemTotal":  8178855936,
+                                     "Containers":  4,
+                                     "ContainersRunning":  0,
+                                     "ContainersPaused":  0,
+                                     "ContainersStopped":  4,
+                                     "Images":  26,
+                                     "Driver":  "overlay2"
+                                 },
+                   "localSqlImage":  {
+                                         "reference":  "mcr.microsoft.com/mssql/server:2022-latest",
+                                         "id":  "sha256:99b1966006c4502b5646298f4950ad7f4793e91fa3f0d5d8b66f5a168cc27982",
+                                         "sizeBytes":  1682367450,
+                                         "platform":  "linux/amd64",
+                                         "repoDigests":  [
+                                                             "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff"
+                                                         ]
+                                     }
+               },
+    "shell":  {
+                  "current":  "5.1.26100.10248",
+                  "optionalPwshSource":  "C:\\Users\\sttwood\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe"
+              },
+    "notPerformed":  [
+                         "Container create/start/stop/delete",
+                         "Image pull",
+                         "System permission change",
+                         "Global PATH/configuration change",
+                         "Application scaffold",
+                         "Dependency installation",
+                         "Commit/push"
+                     ]
+}

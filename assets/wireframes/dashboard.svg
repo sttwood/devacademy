@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="title desc">
+  <title id="title">DevAcademy dashboard blueprint</title>
+  <desc id="desc">Phase 00 static design. A sidebar and dashboard prioritize the next practice task, evidence, reviews, and portfolio milestones. Text describes future behavior; it is not actual learner progress.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#0f172a}.title{font-size:26px;font-weight:700}.heading{font-size:18px;font-weight:600}.body{font-size:15px}.small{font-size:13px;fill:#475569}.nav{font-size:15px}.panel{fill:#fff;stroke:#94a3b8;stroke-width:1}.muted{fill:#f1f5f9}.accent{fill:#1d4ed8}.on-accent{fill:#fff}</style>
+  <rect width="1280" height="840" fill="#f8fafc"/>
+  <rect width="240" height="840" fill="#e2e8f0"/>
+  <text x="24" y="45" class="title">DevAcademy</text>
+  <text x="24" y="70" class="small">LOCAL LEARNING</text>
+  <rect x="12" y="104" width="216" height="40" rx="6" class="accent"/>
+  <text x="24" y="130" class="nav on-accent">Dashboard</text>
+  <text x="24" y="174" class="nav">Roadmap</text><text x="24" y="214" class="nav">Lessons</text>
+  <text x="24" y="260" class="small">PRACTICE</text>
+  <text x="24" y="298" class="nav">Coding / Debugging</text><text x="24" y="338" class="nav">SQL / API</text>
+  <text x="24" y="378" class="nav">System Design</text><text x="24" y="418" class="nav">Workshops</text><text x="24" y="458" class="nav">Assessments</text>
+  <text x="24" y="510" class="small">GROW</text><text x="24" y="548" class="nav">Knowledge / Interview</text><text x="24" y="588" class="nav">Portfolio</text>
+  <text x="24" y="774" class="nav">Settings</text>
+  <rect x="264" y="20" width="600" height="44" rx="6" class="panel"/><text x="280" y="48" class="body">Search lessons, exercises and notes</text>
+  <text x="1030" y="48" class="small">Command palette: Ctrl+K</text>
+  <text x="272" y="113" class="title">Your next practice</text>
+  <text x="272" y="140" class="small">Blueprint only - no learner measurements are shown</text>
+  <rect x="272" y="164" width="616" height="222" rx="8" class="panel"/>
+  <text x="296" y="200" class="small">TODAY / FIRST WEEK</text><text x="296" y="236" class="heading">Understand the production counter</text>
+  <text x="296" y="268" class="body">Trace input, write C#, reproduce a boundary bug.</text><text x="296" y="296" class="small">Prerequisites and the saved draft determine the next action.</text>
+  <rect x="296" y="320" width="194" height="44" rx="6" class="accent"/><text x="314" y="348" class="body on-accent">Continue saved task</text>
+  <text x="520" y="348" class="small">Estimated active study time</text>
+  <rect x="912" y="164" width="336" height="222" rx="8" class="panel"/>
+  <text x="936" y="200" class="heading">This week's plan</text><text x="936" y="238" class="body">10 hours, adjustable</text>
+  <text x="936" y="270" class="small">Coding / Debugging / Workshop</text><text x="936" y="300" class="small">75% of planned learning time</text>
+  <text x="936" y="346" class="body">Review or edit study schedule</text>
+  <rect x="272" y="410" width="616" height="204" rx="8" class="panel"/>
+  <text x="296" y="447" class="heading">Skill evidence</text><text x="296" y="480" class="body">Knowledge | Coding | Debugging | Independence</text>
+  <line x1="296" y1="495" x2="864" y2="495" stroke="#94a3b8"/>
+  <text x="296" y="528" class="small">Show evidence, last assessment and pending review.</text><text x="296" y="558" class="small">No evidence: invite Day 00 assessment.</text>
+  <text x="296" y="588" class="small">Do not infer proficiency from reading a lesson.</text>
+  <rect x="912" y="410" width="336" height="204" rx="8" class="panel"/>
+  <text x="936" y="447" class="heading">Upcoming reviews</text><text x="936" y="484" class="body">Retake weak skills without hints</text><text x="936" y="518" class="small">Due list from persisted review schedule</text>
+  <text x="936" y="564" class="body">Open revision mode</text>
+  <rect x="272" y="638" width="976" height="128" rx="8" class="panel"/>
+  <text x="296" y="675" class="heading">Portfolio next step</text><text x="296" y="710" class="body">FactoryPulse MES - learner-owned milestone and required evidence</text><text x="296" y="740" class="small">Personal preparation indicator. Not an official employer hiring score.</text>
+  <text x="272" y="809" class="small">PHASE 00 / STATIC WIREFRAME / ALL CONTROLS ARE DESIGN ANNOTATIONS</text>
+</svg>

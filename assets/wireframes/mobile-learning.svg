@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="920" viewBox="0 0 920 920" role="img" aria-labelledby="title desc">
+  <title id="title">DevAcademy mobile learning blueprint</title>
+  <desc id="desc">Two static mobile wireframes: a daily learning overview and a tabbed lesson workspace. The design supports reading, notes, review, and code export on a narrow screen. It does not show actual progress or running controls.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#0f172a}.heading{font-size:19px;font-weight:600}.body{font-size:15px}.small{font-size:13px;fill:#475569}.card{fill:#fff;stroke:#94a3b8}.primary{fill:#1d4ed8}.white{fill:#fff}</style>
+  <rect width="920" height="920" fill="#e2e8f0"/>
+  <text x="40" y="34" class="heading">Mobile overview</text><text x="500" y="34" class="heading">Mobile lesson workspace</text>
+  <rect x="40" y="54" width="380" height="794" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="60" y="92" class="heading">Menu</text><text x="148" y="92" class="heading">DevAcademy</text><text x="342" y="92" class="body">Find</text>
+  <line x1="40" y1="110" x2="420" y2="110" stroke="#94a3b8"/>
+  <text x="60" y="150" class="heading">Continue learning</text><text x="60" y="178" class="small">Resume the last saved task.</text>
+  <rect x="60" y="200" width="340" height="192" rx="8" class="card"/>
+  <text x="78" y="233" class="small">FIRST WEEK / C# FUNDAMENTALS</text><text x="78" y="267" class="heading">Production counter</text><text x="78" y="298" class="body">Write, test and explain.</text>
+  <rect x="78" y="320" width="302" height="48" rx="6" class="primary"/><text x="161" y="350" class="body white">Open saved task</text>
+  <rect x="60" y="410" width="340" height="132" rx="8" class="card"/><text x="78" y="444" class="heading">Review and knowledge gaps</text><text x="78" y="478" class="body">Show evidence-based due items.</text><text x="78" y="511" class="small">No data: offer the diagnostic.</text>
+  <rect x="60" y="560" width="340" height="132" rx="8" class="card"/><text x="78" y="594" class="heading">Plan and personal notes</text><text x="78" y="628" class="body">Adjust time, review, or add a note.</text><text x="78" y="661" class="small">Save status requires server acknowledgement.</text>
+  <text x="60" y="752" class="small">Personal readiness, not an employer score.</text><text x="60" y="784" class="small">No fabricated charts or progress.</text>
+  <rect x="500" y="54" width="380" height="794" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="520" y="92" class="body">Back</text><text x="580" y="92" class="heading">Lesson workspace</text>
+  <line x1="500" y1="110" x2="880" y2="110" stroke="#94a3b8"/>
+  <rect x="516" y="126" width="348" height="48" rx="6" class="card"/><text x="528" y="156" class="body">Instructions | Editor | Results</text>
+  <text x="520" y="210" class="heading">Task and acceptance criteria</text><text x="520" y="246" class="body">Trace the input before writing code.</text><text x="520" y="278" class="body">Check empty and invalid cases.</text>
+  <rect x="520" y="310" width="340" height="124" rx="8" class="card"/><text x="536" y="344" class="heading">Coding works best on desktop.</text><text x="536" y="378" class="small">Read, edit notes and export here.</text><text x="536" y="408" class="small">Do not block access on a small screen.</text>
+  <rect x="520" y="452" width="340" height="152" rx="8" class="card"/><text x="536" y="486" class="heading">Runner unavailable state</text><text x="536" y="518" class="body">Execution is disabled with a reason.</text><text x="536" y="551" class="small">No simulated success message.</text><text x="536" y="582" class="small">Export opens the fallback workflow.</text>
+  <rect x="520" y="626" width="340" height="48" rx="6" class="primary"/><text x="612" y="657" class="body white">Export workshop</text>
+  <text x="520" y="724" class="small">Evidence: verified / self-reported / pending</text><text x="520" y="756" class="small">Save and focus behavior must be tested.</text>
+  <text x="40" y="890" class="small">PHASE 00 / STATIC WIREFRAMES / DESIGN ANNOTATIONS ONLY / NOT A WORKING APPLICATION</text>
+</svg>

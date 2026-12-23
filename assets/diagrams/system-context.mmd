@@ -1,0 +1,14 @@
+flowchart LR
+    Learner["Single learner<br/>Trusted personal Windows account"]
+    DevAcademy["DevAcademy<br/>Local learning, practice, assessment and progress"]
+    VSCode["VS Code workshops<br/>User-chosen native execution"]
+    Portfolio["FactoryPulse MES<br/>Separate learner-written portfolio"]
+    Docs["External reference documentation<br/>Optional internet only"]
+    Backups["Private local backup destination<br/>User-selected storage"]
+    Learner -->|Study, attempt, explain, review| DevAcademy
+    DevAcademy -->|Export starter, source and instructions| VSCode
+    VSCode -->|Local evidence import, self-reported| DevAcademy
+    DevAcademy -->|Milestones and rubrics, no full implementation| Portfolio
+    Learner -->|Writes and demonstrates| Portfolio
+    DevAcademy -.->|Reference links, no required cloud service| Docs
+    DevAcademy -->|Confirmed snapshot or restore| Backups

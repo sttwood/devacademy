@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor Learner
+    participant Web
+    participant API
+    participant DB as SQLite
+    participant Broker
+    participant Docker as Local Docker
+    participant Job as Disposable job
+    Learner->>Web: Run public tests / submit
+    Web->>API: Session + CSRF + revision + draft version + If-Match
+    API->>API: Validate owner, mode, source and capability
+    alt Capability unavailable
+        API-->>Web: 503 + reason, preserve source
+        Web-->>Learner: Execution disabled, export to VS Code
+    else Capability ready
+        API->>DB: Pin immutable source version/hash and persist queued job
+        API-->>Web: 202 jobId
+        API->>Broker: Fixed authenticated contract
+        Broker->>Broker: Revalidate revision/policy and journal job
+        Broker->>Docker: Create approved digest with fixed restrictions
+        Docker->>Job: Start entrypoint, bounded source via stdin
+        Job-->>Broker: Actual compile diagnostics / output / exit
+        Broker->>Broker: Enforce deadlines and compare observed tests
+        Note over Broker,Docker: Cleanup on success, error, timeout, cancel and restart
+        Broker->>Docker: Stop or kill if needed, remove verified app-owned ID
+        Docker-->>Broker: Cleanup outcome
+        Broker-->>API: Typed results, pinned source, actual image/policy, cleanup outcome
+        API->>DB: Persist results, evidence and mastery transaction
+        Web->>API: Poll owned job
+        API-->>Web: Actual results or infrastructure failure
+        Web-->>Learner: Feedback, next task, no fake pass
+    end

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">DevAcademy lesson workspace blueprint</title>
+  <desc id="desc">Phase 00 static wireframe showing a resizable instructions panel, code editor, results panel, evidence checklist, and honest unavailable-runner fallback. No code has been executed in this image.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e5edf7}.title{font-size:22px;font-weight:700}.heading{font-size:17px;font-weight:600}.body{font-size:14px}.small{font-size:12px;fill:#aab8cc}.code{font-family:Consolas,monospace;font-size:15px}.panel{fill:#111b2c;stroke:#64748b}.button{fill:#93c5fd}.button-text{fill:#0b1220}</style>
+  <rect width="1440" height="900" fill="#0b1220"/>
+  <rect x="16" y="16" width="1408" height="64" rx="6" class="panel"/>
+  <text x="36" y="44" class="heading">DevAcademy / M02 / Production counter</text><text x="36" y="65" class="small">Guided mode | Draft save status from server acknowledgement</text>
+  <text x="1050" y="51" class="body">Search / Command palette / Exit</text>
+  <rect x="16" y="96" width="360" height="636" rx="6" class="panel"/>
+  <text x="36" y="128" class="heading">Instructions / Theory</text><text x="36" y="170" class="body">Goal: summarize valid production events.</text>
+  <text x="36" y="202" class="small">1. Trace expected output before coding.</text><text x="36" y="232" class="small">2. Write the function and boundary tests.</text><text x="36" y="262" class="small">3. Reproduce and fix the supplied bug.</text>
+  <line x1="36" y1="286" x2="356" y2="286" stroke="#64748b"/>
+  <text x="36" y="324" class="heading">Acceptance criteria</text><text x="36" y="360" class="body">Empty input returns zero counts.</text><text x="36" y="390" class="body">Invalid items are counted explicitly.</text><text x="36" y="420" class="body">Repeated calls do not share state.</text>
+  <text x="36" y="476" class="heading">Hint levels</text><text x="36" y="510" class="small">Reveal records assistance on the attempt.</text><text x="36" y="544" class="body">Explain your root cause and test choice.</text>
+  <text x="36" y="686" class="small">Personal note / Bookmark / Lesson navigation</text>
+  <rect x="388" y="96" width="668" height="636" rx="6" class="panel"/>
+  <text x="410" y="128" class="heading">Counter.cs | C# / .NET 10</text><text x="410" y="157" class="small">Editor: learner writes the implementation.</text>
+  <line x1="408" y1="176" x2="1036" y2="176" stroke="#64748b"/>
+  <text x="414" y="214" class="code">// Starter contract only</text><text x="414" y="246" class="code">// Write logic and regression tests here.</text>
+  <text x="410" y="626" class="small">Source version and run snapshot must remain distinguishable.</text>
+  <rect x="410" y="658" width="92" height="44" rx="5" class="button"/><text x="434" y="686" class="body button-text">Run</text>
+  <rect x="514" y="658" width="120" height="44" rx="5" class="button"/><text x="538" y="686" class="body button-text">Run tests</text>
+  <rect x="646" y="658" width="110" height="44" rx="5" class="button"/><text x="672" y="686" class="body button-text">Submit</text>
+  <text x="796" y="686" class="body">Cancel / History / Export</text>
+  <rect x="1068" y="96" width="356" height="636" rx="6" class="panel"/>
+  <text x="1088" y="128" class="heading">Results / Output / Evidence</text><text x="1088" y="172" class="body">Before execution: no result.</text><text x="1088" y="206" class="small">Show actual compilation diagnostics.</text><text x="1088" y="238" class="small">Bound output, identify timeout/errors.</text>
+  <line x1="1088" y1="270" x2="1404" y2="270" stroke="#64748b"/>
+  <text x="1088" y="308" class="heading">Completion is separate from mastery</text><text x="1088" y="350" class="body">Public tests: observed status</text><text x="1088" y="382" class="body">Hidden tests: trusted summary</text><text x="1088" y="414" class="body">Explanation: pending manual review</text><text x="1088" y="446" class="body">No-hint retake: required</text>
+  <text x="1088" y="520" class="small">Buttons above are future interaction specs,</text><text x="1088" y="542" class="small">not working controls in this SVG.</text>
+  <rect x="16" y="748" width="1408" height="84" rx="6" class="panel"/>
+  <text x="36" y="780" class="heading">When runner is unavailable: disable execution and explain the reason.</text><text x="36" y="810" class="body">Offer source export and a VS Code workshop. Label uploaded test evidence as self-reported. Never display a fake successful run.</text>
+  <text x="20" y="874" class="small">PHASE 00 / STATIC WIREFRAME / KEYBOARD-RESIZABLE PANELS AND TEXTAREA FALLBACK REQUIRED IN IMPLEMENTATION</text>
+</svg>

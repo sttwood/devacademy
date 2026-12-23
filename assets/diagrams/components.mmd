@@ -1,0 +1,48 @@
+flowchart TB
+    Routes["HTTP endpoints<br/>Parse, validate, owner policy, response mapping"]
+    subgraph Application["DevAcademy.Application"]
+        Curriculum["Curriculum publication and queries"]
+        Learning["Schedule, completion and mastery use cases"]
+        Practice["Attempt / execution orchestration"]
+        Assessment["Assessment sessions and rubric review"]
+        Knowledge["Notes / reviews / portfolio evidence"]
+        Operations["Backup / restore / export orchestration"]
+        Ports["Repository and service interfaces"]
+    end
+    subgraph Domain["DevAcademy.Domain - no framework / DB / HTTP imports"]
+        Rules["Prerequisites, state transitions, mastery evidence,<br/>scoring policies and immutable revisions"]
+    end
+    subgraph Infrastructure["DevAcademy.Infrastructure"]
+        Repositories["EF Core SQLite repositories and unit of work"]
+        Files["Validated content / object store adapters"]
+        Runner["Authenticated fixed broker client"]
+        SqlLab["Restricted SQL practice connector"]
+        Snapshot["SQLite snapshot and generation recovery adapter"]
+    end
+    Composition["API composition root<br/>Dependency injection"]
+    Worker["API BackgroundService<br/>Durable job dispatch and reconcile"]
+    Routes --> Curriculum
+    Routes --> Learning
+    Routes --> Practice
+    Routes --> Assessment
+    Routes --> Knowledge
+    Routes --> Operations
+    Worker --> Practice
+    Curriculum --> Rules
+    Learning --> Rules
+    Practice --> Rules
+    Assessment --> Rules
+    Knowledge --> Rules
+    Operations --> Ports
+    Curriculum --> Ports
+    Learning --> Ports
+    Practice --> Ports
+    Assessment --> Ports
+    Knowledge --> Ports
+    Repositories -.->|Implements| Ports
+    Files -.->|Implements| Ports
+    Runner -.->|Implements| Ports
+    SqlLab -.->|Implements| Ports
+    Snapshot -.->|Implements| Ports
+    Composition --> Application
+    Composition --> Infrastructure

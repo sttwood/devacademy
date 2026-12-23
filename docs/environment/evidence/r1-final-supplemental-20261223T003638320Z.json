@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scope": "Phase 00-R1 final supplemental",
+  "observedAtUtc": "2026-12-23T00:36:38.3017884Z",
+  "provenance": "Independent Codex execution with per-call sandbox escalation, login=false; no global settings changed",
+  "shell": {
+    "actual": "7.7.1",
+    "pwshAlias": "C:\\Users\\sttwood\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe",
+    "pwshProbe": {
+      "ExitCode": 0,
+      "Output": "7.7.1",
+      "StandardOutput": "7.7.1",
+      "StandardError": ""
+    },
+    "fnmVersion": "fnm 1.39.0",
+    "fnmList": "* v20.12.0 default\n* v24.24.0\n* system",
+    "fnmMultishellVariablePresent": false,
+    "activeNode": "v20.12.0",
+    "activeNodePath": "C:\\Program Files\\nodejs\\node.exe",
+    "projectScopedNpm": "11.21.3"
+  },
+  "docker": {
+    "client": {
+      "Version": "26.1.1",
+      "ApiVersion": "1.45"
+    },
+    "server": {
+      "Version": "26.1.1",
+      "ApiVersion": "1.45",
+      "Os": "linux",
+      "Arch": "amd64"
+    },
+    "context": "default",
+    "resources": {
+      "NCPU": 32,
+      "MemTotal": 8178860032,
+      "ContainersRunning": 0,
+      "ContainersStopped": 4
+    },
+    "localSqlImage": {
+      "Id": "sha256:99b1966006c4502b5646298f4950ad7f4793e91fa3f0d5d8b66f5a168cc27982",
+      "RepoDigests": [
+        "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff"
+      ],
+      "Size": 1682367450,
+      "Os": "linux",
+      "Architecture": "amd64"
+    },
+    "containerInventory": "87e2775e6eb7 exited\nc84d83a6b001 exited\nd16636573360 exited\n4b9d1bcb9be8 exited"
+  },
+  "notPerformed": [
+    "Global configuration change",
+    "Image pull",
+    "Container/network/volume create or start",
+    "Dependency installation",
+    "Application implementation",
+    "Commit/push"
+  ]
+}

@@ -1,0 +1,104 @@
+﻿# Phase 00 Status Report
+
+**Delivered for review — awaiting approval. Phase 01 has not started.**
+
+รายงานนี้แยกผลตรวจจริงออกจาก design และ planned tests
+
+## 1. Environment results
+
+[Audit ฉบับเต็ม](../docs/environment/environment-audit.md) และ [raw final JSON](../docs/environment/evidence/environment-20261222T195253400Z.json): **32 PASS / 1 WARN / 6 BLOCKED / 0 FAIL**
+
+- .NET SDK 10.0.405 และ ASP.NET Core 10.0.16 พบจริง; disposable Web SDK compile ผ่าน 0 warnings / 0 errors และ pipeline build/dispose smoke ผ่าน โดยไม่เปิด listener
+- Node 24.24.0 รัน JavaScript จริงพร้อม npm 11.21.3; FNM default 20.12.0, system Node และ SDK เดิมคงอยู่
+- CPU 24 cores / 32 threads, RAM 15.73 GiB แต่ free 0.40 GiB, D: free 163.85 GiB; proposed ports ไม่พบ listener ณ snapshot
+- Docker client 26.1.1, Compose 2.27.0-desktop.2 และ Compose config parse ผ่าน แต่ default/desktop-linux daemon pipes เข้าไม่ได้ จึงยังยืนยัน allocation, server version และ local image ไม่ได้
+- Tool session เป็น PowerShell 5.1 และไม่พบ pwsh ใน PATH; extension directories ครบ 5 รายการ; SQL connectivity ไม่ทดสอบตามขอบเขต Phase 00
+
+## 2. Files and directories
+
+รายการ path ทั้งหมดอยู่ใน [file manifest](phase-00-file-manifest.txt) และ [README index](../README.md)
+
+| Area | Deliverables |
+|---|---|
+| Root / rules | AGENTS, README, requirements, architecture, curriculum, security, roadmap, changelog และ detailed rules |
+| Requirements / governance | Source archives, catalog, traceability, scope, responsibilities และ coordination record |
+| Architecture / security / data / API | 14 design documents, 6 Mermaid sources และ architecture SVG |
+| Curriculum / UX | Day 00, Week 01, content contracts, 20 milestones, 14 sections, 25 visualizers, 4 Mermaid flows/journeys และ 3 SVG wireframes |
+| Audit / QA / planning | Audit, bootstrap plan, evidence, scripts/tests, test strategy, status และ approval checklist |
+
+สร้างเฉพาะ planning directories ไม่มี apps, production source, production Compose, bootstrap implementation, migration หรือ empty lesson pages ส่วน CLAUDE.local.md เป็น local facts ห้าม stage/commit ไม่แก้ .gitignore, .node-version และ global.json เดิม
+
+## 3. Architecture summary
+
+[Architecture](../ARCHITECTURE.md): native Next.js 16 + React / strict TypeScript เป็น UI; ASP.NET Core 10 modular monolith เป็นเจ้าของ use cases; EF Core 10 + SQLite เก็บ application data และ historical evidence แยก content objects, workshop workspace และ backup ส่วน SQL Server เป็น practice database เท่านั้น
+
+Optional profiles sql-lab, runner และ mqtt-lab ยังเป็น design Broker เป็น process แยกพร้อม authenticated local contract; API ไม่มี Docker socket ไม่เพิ่ม microservices หรือ message middleware ที่ไม่จำเป็น
+
+SQLite ERD ครอบคลุม normalized revisions, prerequisites, attempts, assessments, mastery, schedule, knowledge, interviews และ portfolio พร้อม FK/index/concurrency policies Draft/run/submit ผูก immutable source version/hash และ execution provenance; SQL challenges มี actual SqlTestResult แยกจาก code-runner jobs Content update ไม่ลบ history
+
+Backup ใช้ SQLite backup API ร่วมกับ objects ที่ snapshot อ้างถึง; restore ผ่าน staging, schema/integrity checks และ generation rollback ทั้งหมดยังไม่ implemented
+
+## 4. Curriculum summary
+
+[Curriculum](../CURRICULUM.md): 90 วันปรับได้ ประมาณ 128.6 ชั่วโมงที่ 10 ชั่วโมง/สัปดาห์; Day 00 เพิ่ม 180 นาทีอยู่นอกแผน First week 600 นาที: theory 90 / coding 210 / debugging 120 / workshops 120 / assessment 60 ตรงสัดส่วน 15/35/20/20/10 และ 75% practical
+
+12 modules เน้น CS, C#, OOP, SQL, ASP.NET Core, debugging, architecture, security/testing, manufacturing, SAP, IIoT และ career แยก core/survey/extension ตามเวลาจริง Day 00/Week 01 มี inputs, expected behavior, rubrics, edge cases และ workshop acceptance สำหรับ authoring ภายหลัง ไม่ใช่ published lessons 90 หน้าแบบ placeholder
+
+FactoryPulse มี 20 milestones ใน portfolio แยกที่ผู้เรียนเขียน core logic เอง พร้อม prerequisites, evidence, tests, security/performance, references และ self-review
+
+## 5. Security assessment
+
+[Threat model](../docs/security/threat-model.md): localhost ต้องมี session, Host/Origin/CSRF และ object ownership controls; API Lab ใช้ fixed targets; Markdown/import/files มี validation และ safe-path boundaries
+
+Runner ใช้ fixed image/policy/source contract, non-root, network disabled, CPU/RAM/PID/time/output/filesystem limits และ journal cleanup เฉพาะ owned resources หากตรวจ controls ไม่ผ่านต้อง fail closed Containers ไม่ใช่ hardened multi-tenant sandbox และยังไม่ได้ทดสอบ isolation จริง
+
+VS Code fallback เป็น host execution ที่ผู้เรียน review/run เองและติด self-reported label ไม่สร้างผลผ่านปลอม SQL แยก restricted read-only/DML/DDL principals บน disposable DB และ privileged reset; keyword filter ไม่ใช่ security boundary Simulation ไม่สร้าง actual SQL test results และไม่ผ่าน real-T-SQL acceptance
+
+## 6. Requirement coverage
+
+[Catalog](../docs/requirements/requirements.csv) และ [traceability](../docs/requirements/traceability.csv): **219 unique IDs = 174 FR + 30 NFR + 15 CON**; P0 = 79 / P1 = 118 / P2 = 8 / Optional = 14 ทุก row มี source, AC, dependencies, risk, exclusion, design, task และ planned test
+
+ครอบคลุม MP-01–25, FinalEnv และ ExecutePhase00 รวม 17 exercise types, 25 visualizers, 46 scenarios, 12 core modules, 11 optional tracks, 3 optional runners, 20 MES milestones และ 17 critical journeys
+
+**219/219 คือ design trace coverage ไม่ใช่ implemented requirements หรือ application tests passed** ทุก implementation/test row ยัง Planned
+
+## 7. Implementation roadmap
+
+[Roadmap](../ROADMAP.md): P00-01…05 ส่งตรวจรับ; Phase 01 foundation → 02 learning → 03 practice → 04 SQL/backend → 05 interactive → 06 incremental content → 07 career → 08 readiness
+
+Initial content จาก P06-01 ทำขนานกับ Phase 02 หลังอนุมัติ M0 study release ต้องมี Phase 02 + reviewed Day 00/Week 01 + minimal VS Code export/evidence slice; M1 หลัง practical engine พร้อม Full P0 MVP ยังต้อง real SQL, backup และเกณฑ์อื่นครบ เริ่มเรียนได้ก่อนเขียนเนื้อหาทั้ง 90 วัน แต่ไม่เรียก early release ว่าทั้ง platform เสร็จ
+
+แต่ละ task ระบุ dependencies, acceptance, tests, resources และ rollback; basic backup เข้ามาก่อนใช้ learner data จริง ไม่เลื่อนความปลอดภัยไป Phase 08
+
+## 8. Risks and unresolved decisions
+
+- RAM headroom ต่ำและ Docker daemon เข้าไม่ได้; ยังไม่มี whole-stack readiness หรือ SQL/runner capability
+- ยืนยัน PowerShell 7 location/session และ exact dependency compatibility/security/pins ก่อน approved installation
+- ขออนุมัติ .gitignore correction และ proposed session/auth/infrastructure configuration ก่อนแก้จริง; ไม่มี automatic global changes
+- SQL/runner/MQTT ต้องมี approval และ actual capability tests; macOS/Apple Silicon ยัง untested และ SQL emulation ไม่ใช่ supported target
+- 128.6 ชั่วโมงไม่พอทุก advanced topic หรือ 20 milestones; ใช้ mastery gates และเลื่อน calendar ได้
+- Mermaid มี source ครบแต่ไม่มี installed renderer; SVG 4 ไฟล์เป็น hand-authored blueprints ที่ XML ผ่าน ไม่ใช่ Mermaid render หรือ application screenshots
+
+## 9. Actual validation
+
+ดู [validation record](../docs/testing/phase00-validation.md) และ [test strategy](../docs/testing/strategy.md)
+
+| Check | Result |
+|---|---|
+| Audit helper tests | 18 passed; observed red → green สำหรับ implementation, PS5 entry และ Docker error handling |
+| Blueprint graph tests | 6 passed: valid/shared dependencies, duplicates, unknown prerequisites, self/multi-node cycles |
+| Blueprint structural checks | 47 passed / 0 failed: CSV/IDs/DAG, design/task/local links, source hash, SVG XML, PowerShell syntax และ phase boundary |
+| .NET / ASP.NET smoke | Build success, 0 warnings/errors และ actual pipeline construction/disposal |
+| Node 24 / npm | Runtime computation passed; npm 11.21.3 |
+| Compose parser | Passed; no Docker resources created |
+| App format/lint/typecheck/tests/build/E2E/migrations | Unavailable / not run: ไม่มี app, dependencies หรือ scripts ตาม Phase 00 scope |
+| SQL/runner/backup/offline full stack/macOS tests | Not run; design/deferred capabilities only |
+| Mermaid render | Not run; ไม่มี existing renderer และไม่ได้ติดตั้งเพิ่ม |
+
+รวม **24 deterministic script tests** ไม่นับ runtime audit observations หรือ planned application test IDs PowerShell syntax parsing ไม่แทน lint/typecheck
+
+## 10. Approval and stop
+
+[Phase 00 approval checklist](../checklists/phase00-approval.md) แยก deliverable checks จาก user decisions โดย user approval ยังไม่ถูกติ๊ก
+
+**หยุดหลัง Phase 00 และรอคำอนุมัติชัดเจนก่อน Phase 01** ไม่มี software install, image pull, container start, application implementation, commit, push หรือ publish

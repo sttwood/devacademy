@@ -1,0 +1,42 @@
+﻿{
+    "schemaVersion":  1,
+    "scope":  "Phase 00-R1",
+    "provenance":  "User-provided local Windows terminal evidence; not independently observed by this record",
+    "terminalEvidenceTimestampUtc":  null,
+    "receivedAtUtc":  "2026-12-23T00:43:51.3781162Z",
+    "docker":  {
+                   "desktop":  "4.30.0",
+                   "client":  "26.1.1",
+                   "server":  "26.1.1",
+                   "api":  "1.45",
+                   "platform":  "linux/amd64",
+                   "activeContext":  "default",
+                   "contexts":  [
+                                    "default",
+                                    "desktop-linux"
+                                ],
+                   "logicalCpus":  32,
+                   "reportedMemoryBytes":  8178855936,
+                   "compose":  "v2.27.0-desktop.2",
+                   "sqlImage":  "mcr.microsoft.com/mssql/server:2022-latest",
+                   "sqlImageId":  "99b1966006c4",
+                   "sqlImageSize":  "1.68 GB",
+                   "unrelatedContainers":  "remain stopped"
+               },
+    "host":  {
+                 "physicalRamGiB":  15.73,
+                 "availableRamGiB":  2.13,
+                 "powershell":  "7.7.1",
+                 "pwsh7":  "User verified installed; Windows PowerShell5.1 preserved",
+                 "dotnetSdk":  "10.0.405",
+                 "nodeTarget":  "24.24.0",
+                 "activeNode":  "24.24.0",
+                 "fnm":  "1.39.0",
+                 "npm":  "11.21.3"
+             },
+    "approval":  {
+                     "phase00R1AuditAndDocumentationOnly":  true,
+                     "phase01":  false,
+                     "userDecisionsAutoApproved":  false
+                 }
+}
